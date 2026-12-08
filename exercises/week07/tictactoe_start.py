@@ -14,10 +14,13 @@ class TicTacToe:
         return [(r, c) for r in range(3) for c in range(3) if self.board[r][c] == ' ']
 
     def is_valid_move(self, x, y):
-        pass
+        return ( 0 <= x <= 2 and 0 <= y <= 2) and self.board[x][y] == ' '
+        
 
     def make_move(self, x, y, player):
-        pass
+        if self.is_valid_move(x, y):
+            self.board[x][y] = player
+            self.current_player = "O" if player == "X" else "X"
 
     def undo_move(self, x, y):
         self.board[x][y] = ' '

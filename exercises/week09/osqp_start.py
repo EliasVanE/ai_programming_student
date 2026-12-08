@@ -89,31 +89,15 @@ class FabriekOptimizer:
         # AquaSparkle: 2 eenheden X, 1 eenheid Y, winst €5
         # BioBurst: 1 eenheid X, 3 eenheden Y, winst €8
         # P is een 2x2 nulmatrix (lineair probleem, geen kwadratische termen)
-        P = csc_matrix((2, 2))
-
-        # q = -profit (maximaliseren is het tegengestelde minimaliseren)
-        q = np.array([-self.profit_a, -self.profit_b], dtype=float)
-
-        # Beperkingenmatrix A voor:
-        #2a + 1b <= x_limit
-        #1a + 3b <= y_limit
-        #a >= 0
-        #b >= 0
-        A = csc_matrix(
-            [[2.0, 1.0], [1.0, 3.0], [1.0, 0.0], [0.0, 1.0]]
-        )
-
-        # lower en upper (l <= Ax <= u)
+        P = np.zeros((2,2))
+        q = -np.array([self.profit_a,self.profit_b])
+        A_grondstof = np.array ([[2.0, 1.0], [1.0, 3.0]])
+        A = np.vstack([A_grondstof, np.identity(2)])
         l = np.array([Min_Infinity, Min_Infinity, 0.0, 0.0])
         u = np.array([self.x_limit, self.y_limit, Infinity, Infinity])
-
         
-        prob = osqp.OSQP()
-        prob.setup(P, q, A, l, u)
-        res = prob.solve()
-
-        a, b = res.x
-        return round(float(a)), round(float(b))
+        x = solve_qp(P, q, A, l, u)
+        return float(x[0]), float(x[1])
 
 
 if __name__ == "__main__":

@@ -9,19 +9,29 @@ class MontyHallGame:
 
     def choose_door(self, door_number):
         # Kies 0 1 of 2
-        pass
+        if door_number not in [0,1,2]:
+            raise ValueError("Deur moet 0, 1 of 2 zijn")
+        else:
+            self.player_choice = door_number
 
     def host_reveal(self):
         # De host geeft een deur met een geit vrij
-        pass
+        for i in range(len(self.doors)):
+            if self.doors[i] == 'geit' and i != self.player_choice:
+                self.host_reveals = i
+                break
+    
 
     def switch_choice(self):
         # Speler wisselt van keuze
-        pass
+        for i in range(len(self.doors)):
+            if i != self.player_choice and i != self.host_reveals:
+                self.player_choice = i
+                break
 
     def is_player_winner(self):
         # terminale check
-        pass
+        return 1 if self.doors[self.player_choice] == 'auto' else 0
 
     def play_game(self, switch=False):
         # simulatie
@@ -46,10 +56,19 @@ def expectimax_simulation(switch):
     total_wins = 0
     num_simulations = 10000  # aantal simulaties
     #TODO
+    for _ in range(num_simulations):
+        game = MontyHallGame()
+        if game.play_game(switch):
+            total_wins += 1
+    return total_wins / num_simulations
     
 def compare():
     # Bereken percentage winst - print het resultaat
-    pass
+    win_rate_switch = expectimax_simulation(switch=True)
+    win_rate_no_switch = expectimax_simulation(switch=False)
+    
+    print(f"Win percentage met switching: {win_rate_switch:.4f}")
+    print(f"Win percentage zonder switching: {win_rate_no_switch:.4f}")
 
 if __name__ == "__main__":
     #test()
