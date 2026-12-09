@@ -13,15 +13,20 @@ def epsilon_greedy(arms, epsilon, num_iterations):
     arm_counts = np.zeros(num_arms)
     total_reward = 0
     average_rewards = []
-
     for _ in range(num_iterations):
         # TODO: kies between explore en exploit
         # if np.random.rand() < epsilon: explore (random arm)
         # else: exploit (arm met hoogste estimated_rewards)
-
+        if np.random.rand() < epsilon:
+            arm = np.random.randint(num_arms)   # explore
+        else:
+            arm = np.argmax(estimated_rewards)
         # TODO: simuleer reward via np.random.normal(true_rewards[selected_arm], 1)
         # Update estimated_rewards[selected_arm] als gemiddelde
+        reward = np.random.normal(true_rewards[arm],1)
 
+        arm_counts[arm] += 1
+        estimated_rewards[arm] += (reward - estimated_rewards[arm]) / arm_counts[arm]
         total_reward += reward
         average_rewards.append(total_reward / (_ + 1))
 
